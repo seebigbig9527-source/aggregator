@@ -1,12 +1,10 @@
 name: Refresh
 on:
   # performed every two hours
-  schedule:
-    - cron: "0 */2 * * *"
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.repository }}
+  group: ${{ github.repository }}-refresh
   cancel-in-progress: true
 
 env:
